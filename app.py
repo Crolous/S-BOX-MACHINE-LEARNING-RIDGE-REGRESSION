@@ -22,7 +22,10 @@ st.set_page_config(page_title="Konstruksi S-Box · Machine Learning", page_icon=
                    initial_sidebar_state="expanded")
 ui.apply()
 
-HASIL = Path(__file__).parent / "hasil" / "hasil_eksperimen.json"
+_BASE = Path(__file__).parent
+# Folder hasil eksperimen: "RESULT" (dipakai di repositori) atau "hasil"
+HASIL = next((_BASE / d / "hasil_eksperimen.json" for d in ("RESULT", "hasil")
+              if (_BASE / d / "hasil_eksperimen.json").exists()), _BASE / "RESULT" / "hasil_eksperimen.json")
 METRIC_COLS = ["NL", "NL komponen", "SAC", "BIC-NL", "BIC-SAC", "LAP", "DAP", "DU", "FP", "OFP", "Skor S"]
 FMT = {"NL": "{:.0f}", "NL komponen": "{:.0f}", "SAC": "{:.5f}", "BIC-NL": "{:.0f}", "BIC-SAC": "{:.5f}",
        "LAP": "{:.5f}", "DAP": "{:.5f}", "DU": "{:.0f}", "FP": "{:.0f}", "OFP": "{:.0f}", "Skor S": "{:.5f}"}
@@ -49,7 +52,7 @@ def rep(S):
 
 R = load_results()
 if R is None:
-    st.error("File hasil/hasil_eksperimen.json tidak ditemukan. Jalankan `python eksperimen.py` terlebih dahulu.")
+    st.error("File RESULT/hasil_eksperimen.json tidak ditemukan. Jalankan `python eksperimen.py` terlebih dahulu.")
     st.stop()
 S_USULAN = np.array(R["final"]["sbox"], dtype=np.int64)
 LABEL_USULAN = "S-box usulan"

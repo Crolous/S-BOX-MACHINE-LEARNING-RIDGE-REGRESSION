@@ -29,7 +29,7 @@ AES dan S-box44 dibangun dengan GF(2⁸), sehingga NL-nya 112. Keduanya hanya di
 | KNN (ML) | 0 / 3 | – |
 | Random Forest (ML) | 0 / 3 | – |
 
-Angka lengkap ada di `hasil/hasil_eksperimen.json`.
+Angka lengkap ada di `RESULT/hasil_eksperimen.json`.
 
 ## Isi proyek
 
@@ -42,15 +42,15 @@ Angka lengkap ada di `hasil/hasil_eksperimen.json`.
 | `citra.py` | Enkripsi gambar RGB/grayscale dan uji statistik (entropi, chi-square, korelasi, NPCR/UACI, MSE/PSNR) |
 | `referensi.py` | Tabel S-box AES dan S-box44 sebagai pembanding |
 | `tampilan.py` | Gaya visual aplikasi |
-| `eksperimen.py` | Menjalankan semua eksperimen dan menulis `hasil/` |
-| `hasil/` | Hasil eksperimen dan S-box usulan (`sbox_usulan.csv`) |
+| `eksperimen.py` | Menjalankan semua eksperimen dan menulis `RESULT/` |
+| `RESULT/` | Hasil eksperimen dan S-box usulan (`RESULT/sbox_usulan.csv`) |
 
 ## Menjalankan
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
-python eksperimen.py        # opsional: membuat ulang hasil/ (sekitar 15-20 menit)
+python eksperimen.py        # opsional: membuat ulang RESULT/ (sekitar 15-20 menit)
 python eksperimen.py cepat  # tanpa KNN dan Random Forest (sekitar 5 menit)
 ```
 

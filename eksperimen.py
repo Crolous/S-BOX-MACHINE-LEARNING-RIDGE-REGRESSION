@@ -1,6 +1,6 @@
 """
 eksperimen.py
-Menjalankan seluruh eksperimen offline dan menyimpan hasilnya ke hasil/ (dipakai aplikasi).
+Menjalankan seluruh eksperimen offline dan menyimpan hasilnya ke RESULT/ (dipakai aplikasi).
 Pemakaian:  python eksperimen.py            (semua, sekitar 15-20 menit)
             python eksperimen.py cepat      (tanpa KNN dan Random Forest dalam pencarian)
 """
@@ -14,7 +14,7 @@ import numpy as np
 import konstruksi as k
 import sbox_metrics as sm
 
-OUT = Path(__file__).parent / "hasil"
+OUT = Path(__file__).parent / "RESULT"
 OUT.mkdir(exist_ok=True)
 CEPAT = "cepat" in sys.argv
 
